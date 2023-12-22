@@ -22,7 +22,9 @@ Policy recommendations are refreshed based on multiple triggers to account for t
 * **Workload Updates** Refreshes after changes to any of workload fields. This ensures that any new deployment of the workload which can impact the pod bootstrap time etc and thus impact the ACL are taken into account
 * **Breaches** Breaches to application redline utilization threshold (configurable as a platform wide parameter).
 
-## Graded Policies
+## HPA Enforcement
+
+### Graded Policies
 
 TBA
 
