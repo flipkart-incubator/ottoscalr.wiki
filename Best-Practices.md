@@ -1,1 +1,1 @@
-TBA
+## Practices to get the most out of ottoscalr for your organization
