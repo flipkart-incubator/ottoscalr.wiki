@@ -18,7 +18,7 @@ ACL is an important factor which should be considered when generating policy rec
 
 ## Policy Recommendations
 
-Ottoscalr offers a bunch of capabilities. In its simplest form (without the enforcement enabled) it recommends a HPA configuration (max, min, utilization threshold etc) based on the CPU utilization history (this time period is configurable) of the workloads. The recommendations are captured as a PolicyRecommendation custom resource. PolicyRecommendations are created with the same name as that of the workloads they correspond to and are namespace scoped. Following command helps to list the policy recommendations in a namespace
+Ottoscalr offers a bunch of capabilities. In its simplest form (without the HPA enforcement enabled) it recommends a HPA configuration (max, min, utilization threshold etc) based on the CPU utilization history (this time period is configurable) of the workloads. These recommendations are captured as a PolicyRecommendation custom resource. PolicyRecommendations are created with the same name as that of the workloads they correspond to and are namespace scoped. Following command helps to list the policy recommendations in a namespace
 
 ```kubectl get policyrecommendations.ottoscaler.io -n <namespace>```
 
@@ -29,6 +29,8 @@ Policy recommendations are refreshed based on multiple triggers to account for t
 * **Breaches** Breaches to application redline utilization threshold (configurable as a platform wide parameter).
 
 ## HPA Enforcement
+
+As mentioned in the above section, a policy recommendation is just that --  a recommendation or an ideal HPA configuration based on certain history and characteristics specific to the workload. For ottoscalr to work, the HPA still needs to be created based on the recommendation. We call this HPA enforcement. Now, either the policy recommendation can be enforced as it is, or the workload can be taken through the stages of HPA policies varying from the most safe/conservative (no-op policy where no autoscaling is enabled) to the most risky possible (ideal policy as recommended) policies. Ottoscalr does the latter with the help of graded policies.
 
 ### Graded Policies
 
