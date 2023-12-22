@@ -6,17 +6,32 @@ Kubernetes offers the capability to autoscale workloads horizontally via the [Ho
 
 # Concepts
 
+## Autoscaler cycle lag (ACL)
+
+TBA
+
 ## Policy Recommendations
 
 Ottoscalr offers a bunch of capabilities. In its simplest form (without the enforcement enabled) it recommends a HPA configuration (max, min, utilization threshold etc) based on the CPU utilization history (this time period is configurable) of the workloads. The recommendations are captured as a PolicyRecommendation custom resource. PolicyRecommendations are created with the same name as that of the workloads they correspond to and are namespace scoped. Following command helps to list the policy recommendations in a namespace
 
 ```kubectl get policyrecommendations.ottoscaler.io -n <namespace>```
 
+Policy recommendations are refreshed based on multiple triggers to account for the new data, changes to application profile, breaches to application SLOs etc. These are following triggers that refresh the policy recommendation of a workloads
 
+* **Periodic trigger** Ensures that the recommendations are refreshed after a time interval (configured as a platform wide parameter)
+* **Workload Updates** Refreshes after changes to any of workload fields. This ensures that any new deployment of the workload which can impact the pod bootstrap time etc and thus impact the ACL are taken into account
+* **Breaches** Breaches to application redline utilization threshold (configurable as a platform wide parameter).
 
+## Graded Policies
+
+TBA
 
 
 
 # Best Practices
 
+TBA
+
 # FAQs
+
+TBA
