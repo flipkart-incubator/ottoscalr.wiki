@@ -10,6 +10,7 @@ Kubernetes offers the capability to autoscale workloads horizontally via the [Ho
 
 Ottoscalr offers a bunch of capabilities. In its simplest form (without the enforcement enabled) it recommends a HPA configuration (max, min, utilization threshold etc) based on the CPU utilization history (this time period is configurable) of the workloads. The recommendations are captured as a PolicyRecommendation custom resource. PolicyRecommendations are created with the same name as that of the workloads they correspond to and are namespace scoped. Following command helps to list the policy recommendations in a namespace
 
+```kubectl get policyrecommendations.ottoscaler.io -n <namespace>```
 
 
 
