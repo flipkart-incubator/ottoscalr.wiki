@@ -34,7 +34,13 @@ Policy recommendations are refreshed based on multiple triggers to account for t
 
 TBA
 
+### HPA Enforcer
 
+TBA
+
+### Breaches
+
+TBA
 
 # Best Practices
 
