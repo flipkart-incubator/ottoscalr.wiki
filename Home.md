@@ -12,9 +12,9 @@ We define "Autoscaling cycle lag (ACL)" as a variable that represents the time t
 
 ![acl](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/5e187224-cb7a-4a64-8a90-e22bad3fbf18)
 
-The above diagram depicts the typical execution for an autoscaling cycle. As we can see there is a cycle which needs to be executed before the new pods are ready and able to serve traffic. The overall time taken for the cycle is named as Autoscaling Cycle Lag(ACL). ACL is an important factor which is considered when generating policy recommendations for workloads.
+The above diagram depicts the typical execution for an autoscaling cycle. As we can see there is a cycle which needs to be executed before the new pods are ready and able to serve traffic. The overall time taken for the cycle is named as Autoscaling Cycle Lag(ACL).  Some of the components of the ACL formula are cluster specific (metrics server poll interval, HPA controller poll interval, controller SLOs, scheduling latency etc ) and some are workload specific (pod bootstrap latency, image size). The lower the ACL the sooner the workload can scale out/down in response to the autoscaling events viz resource utilization spikes.
 
-
+ACL is an important factor which should be considered when generating policy recommendations for workloads.
 
 ## Policy Recommendations
 
