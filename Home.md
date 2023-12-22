@@ -6,9 +6,15 @@ Kubernetes offers the capability to autoscale workloads horizontally via the [Ho
 
 # Concepts
 
-## Autoscaler cycle lag (ACL)
+## Autoscaling cycle lag (ACL)
 
-TBA
+We define "Autoscaling cycle lag (ACL)" as a variable that represents the time taken for a workload to respond to and absorb an autoscaling event such as an increase to CPU utilization beyond the threshold. 
+
+![acl](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/5e187224-cb7a-4a64-8a90-e22bad3fbf18)
+
+The above diagram depicts the typical execution for an autoscaling cycle. As we can see there is a cycle which needs to be executed before the new pods are ready and able to serve traffic. The overall time taken for the cycle is named as Autoscaling Cycle Lag(ACL). ACL is an important factor which is considered when generating policy recommendations for workloads.
+
+
 
 ## Policy Recommendations
 
