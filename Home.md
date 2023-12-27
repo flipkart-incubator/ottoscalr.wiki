@@ -28,18 +28,28 @@ Policy recommendations are refreshed based on multiple triggers to account for t
 * **Workload Updates** Refreshes after changes to any of workload fields. This ensures that any new deployment of the workload which can impact the pod bootstrap time etc and thus impact the ACL are taken into account
 * **Breaches** Breaches to application redline utilization threshold (configurable as a platform wide parameter).
 
-## HPA Enforcement
-
-As mentioned in the above section, a policy recommendation is just that --  a recommendation or an ideal HPA configuration based on certain history and characteristics specific to the workload. For ottoscalr to work, the HPA still needs to be created based on the recommendation. We call this HPA enforcement. Now, either the policy recommendation can be enforced as it is, or the workload can be taken through the stages of HPA policies varying from the most safe/conservative (no-op policy where no autoscaling is enabled) to the most risky possible (ideal policy as recommended) policies. In Ottoscalr, it is done with the help of graded policies.
-
-### Graded Policies
-
-TBA
-
-
 ## Recommendation framework
 
 Ottoscalr is also a framework for recommenders that can be plugged in and customized to suit new requirements or adopt ML based approaches. We'll go over the details of the framework in the [Recommenders](https://github.com/flipkart-incubator/ottoscalr/wiki/Recommenders) page.
+
+
+## HPA configuration
+
+TODO: Add HPA definition and the variables that affect the workload scaling.
+
+## HPA Enforcement
+
+As mentioned in the "Policy Recommendation" section, a policy recommendation is just that --  a recommendation or an ideal HPA configuration based on certain history and characteristics specific to the workload. For ottoscalr to work, the HPA still needs to be created based on the recommendation. We call this HPA enforcement. Now, either the policy recommendation can be enforced as it is, or the workload can be taken through the stages of HPA policies varying from the most safe/conservative (no-op policy where no autoscaling is enabled) to the most risky possible (ideal policy as recommended) policies. In Ottoscalr, it is done with the help of graded policies.
+
+### Graded Policies
+
+Graded policies are a set of policies, one of which is applied to derive the HPA configuration for a workload. These are created by the  cluster administrator based on the range of HPA configurations that can be created for workloads hosted on their cluster. This means that the HPA configuration of a workload will be oscillating between these policies and the target policy recommendation. Ottoscalr's policy state machine will ensure that depending on various factors contributing to the performance of a HPA configuration over a workload, a policy is chosen to be applied. 
+
+TODO: Add diagram
+
+### Aging
+### Breaches
+
 
 
 ### HPA Enforcer
