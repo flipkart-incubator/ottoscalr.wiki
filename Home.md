@@ -30,7 +30,7 @@ Policy recommendations are refreshed based on multiple triggers to account for t
 
 ## HPA Enforcement
 
-As mentioned in the above section, a policy recommendation is just that --  a recommendation or an ideal HPA configuration based on certain history and characteristics specific to the workload. For ottoscalr to work, the HPA still needs to be created based on the recommendation. We call this HPA enforcement. Now, either the policy recommendation can be enforced as it is, or the workload can be taken through the stages of HPA policies varying from the most safe/conservative (no-op policy where no autoscaling is enabled) to the most risky possible (ideal policy as recommended) policies. Ottoscalr does the latter with the help of graded policies.
+As mentioned in the above section, a policy recommendation is just that --  a recommendation or an ideal HPA configuration based on certain history and characteristics specific to the workload. For ottoscalr to work, the HPA still needs to be created based on the recommendation. We call this HPA enforcement. Now, either the policy recommendation can be enforced as it is, or the workload can be taken through the stages of HPA policies varying from the most safe/conservative (no-op policy where no autoscaling is enabled) to the most risky possible (ideal policy as recommended) policies. In Ottoscalr, it is done with the help of graded policies.
 
 ### Graded Policies
 
