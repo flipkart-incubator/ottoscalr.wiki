@@ -28,6 +28,10 @@ Policy recommendations are refreshed based on multiple triggers to account for t
 * **Workload Updates** Refreshes after changes to any of workload fields. This ensures that any new deployment of the workload which can impact the pod bootstrap time etc and thus impact the ACL are taken into account
 * **Breaches** Breaches to application redline utilization threshold (configurable as a platform wide parameter).
 
+## Recommendation framework
+
+Ottoscalr is also a framework for pluggable recommenders that can be added or customized to suit new requirements or adopt ML based approaches. We'll go over the details of this framework in the [Recommenders](ras) page
+
 ## HPA Enforcement
 
 As mentioned in the above section, a policy recommendation is just that --  a recommendation or an ideal HPA configuration based on certain history and characteristics specific to the workload. For ottoscalr to work, the HPA still needs to be created based on the recommendation. We call this HPA enforcement. Now, either the policy recommendation can be enforced as it is, or the workload can be taken through the stages of HPA policies varying from the most safe/conservative (no-op policy where no autoscaling is enabled) to the most risky possible (ideal policy as recommended) policies. Ottoscalr does the latter with the help of graded policies.
