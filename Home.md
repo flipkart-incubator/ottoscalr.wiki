@@ -48,15 +48,14 @@ Graded policies are a set of policies, one of which is applied to derive the HPA
 TODO: Add diagram
 
 ### Aging
+
+Aging in Ottoscalr ensures that the recommended policy is refreshed at periodic intervals to account for the recent utilization data. It also ensures that the current enforced policy is advanced closer towards the target recommended policy.  
+
 ### Breaches
 
-
+Breach detection mechanism in Ottoscalr ensures that breaches to the application SLOs are detected (currently based on a redline utilization threshold) and the enforced policy is downgraded to a conservative one to let the breach subside. If necessary the enforced policy will be downgraded to a no-op (where no autoscaling happens).
 
 ### HPA Enforcer
-
-TBA
-
-### Breaches
 
 TBA
 
