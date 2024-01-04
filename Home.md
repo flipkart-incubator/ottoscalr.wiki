@@ -35,7 +35,7 @@ Ottoscalr is also a framework for recommenders that can be plugged in and custom
 
 ## HPA configuration
 
-TODO: Add HPA definition and the variables that affect the workload scaling.
+HPA configuration is the spec of the HPA/ScaledObject resource which is primarily defined by the following parameters -- min, max replica count and the resource utilization threshold. Ottoscalr derives and recommends these 3 parameters (and thus HPA policy config) after analyzing historical resource consumption data.
 
 ## HPA Enforcement
 
