@@ -57,7 +57,7 @@ Breach detection mechanism in Ottoscalr ensures that breaches to the application
 
 ### HPA Enforcer
 
-TBA
+HPA enforcer ensures that the PolicyRecommendations generated for a workload and translated into HPA resources and applies them. There are also controls in place to whitelist/blacklist workloads to be onboarded to HPA enforcer. This enables fine grained onboarding plan without onboarding all the workloads in a single go.
 
 # Best Practices
 
