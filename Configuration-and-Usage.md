@@ -18,3 +18,9 @@ ottoscalr.io/enable-hpa-enforcement: "true"
 
 **How to deboard a deployment from ottoscalr?** <br>
 To deboard an already onboarded deployment, just remove the `ottoscalr.io/enable-hpa-enforcement` annotation from the deployment.
+
+**What happens to workloads which already have a HPA/ScaledObject created for them?** <br>
+Ottoscalr would only manage workloads without a prior configured autoscaling policy (HPA/ScaledObject). If there are workloads which are already configured with a HPA/ScaledObject (autoscaling policy) then those workloads would be exempted(even after adding the onboarding annotations) until the HPA/ScaledObject is deleted. 
+
+
+
