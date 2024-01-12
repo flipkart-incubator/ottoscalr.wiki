@@ -15,7 +15,7 @@ To onboard any deployment, you need to add following annotations on it:
 ottoscalr.io/max-pods: "<maximum replicas for the HPA>" 
 ottoscalr.io/enable-hpa-enforcement: "true"
 ```
-Once these annotations are added, the hpa/scaledobject will be created for this deployment.
+Once these annotations are added, the hpa/scaledobject will be created for this deployment. The applied hpa configurations will be the same as mentioned in the policyrecommendation.
 
 **How to deboard a deployment from ottoscalr?** <br>
 To deboard an already onboarded deployment, just remove the `ottoscalr.io/enable-hpa-enforcement` annotation from the deployment. Once this annotation is removed, it will delete the corresponding hpa and scale the deployment to the max replica that was set in the hpa.
