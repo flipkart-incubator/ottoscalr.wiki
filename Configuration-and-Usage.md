@@ -1,5 +1,15 @@
 ## Practices to get the most out of ottoscalr for your organization
 
+### What are Graded Policies and how to configure them?
+Graded Policies have been explained [here](https://github.com/flipkart-incubator/ottoscalr/wiki#graded-policies). You can find the list of policies provided in the [helm chart](https://github.com/flipkart-incubator/ottoscalr/blob/main/charts/ottoscalr/templates/policies.yaml) that will be deployed on the cluster. A policy spec contains these fields:
+```
+riskIndex - integer value indicating the estimated risk of the policy. This integer value is just used to compare policies against each other.
+minReplicaPercentageCut - maximum cut on the minReplicas. A value of 0 indicates no cut and 100% indicates the maximum cut allowed as per optimalReco calculation.
+targetUtilization- target value of the cpu utilzation metric for this policy. 
+```
+The autoscaling policy applied on the HPA iterates through these policies in the increasing order of their riskIndex to reach the target recommendation. 
+
+It is recommended to use the provided policies only. In case you require any modifications, you can manually add/delete policy accordingly. Please verify the riskIndex and other spec fields after making the changes.
 
 ### What happens after ottoscalr is deployed on the cluster?
 Once ottoscalr is deployed, it will create policyrecommendations for all the Deployments and ArgoRollouts(if enabled) and generate a target recommendation for the HPA. You can view the created policyrecommendation and the generated recommendation for any deployment by running this kubectl command on your cluster:
