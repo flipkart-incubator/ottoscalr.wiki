@@ -1,5 +1,13 @@
 ## Practices to get the most out of ottoscalr for your organization
 
+### What are some major configurations to look at before deploying ottoscalr?
+
+* **Enable Support for Argo Rollouts**:- If you have argo rollouts as well in your cluster, you need to change this [flag](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L127C24-L127C24) to true.
+* **Enable Support for KEDA ScaledObjects**:- If you already have KEDA deployed on your cluster and want to use Scaledobjects for maintaining HPAs, you need to change this [flag](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L123) to true.  
+* **Provide Prometheus Url from where utilization data can be scrapped**:- You can fetch metrics from one prometheus instance or multiple prometheus instances. Multiple p8s instances should be comma separated and the data from all these sources will be aggregated. Please add your prometheus url(s) [here](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L87)
+
+Please look at all the other [configurations](https://github.com/flipkart-incubator/ottoscalr/blob/main/INSTALLATION.md#configuration) as well. The default ones are tested and will be good enough to use. You can make changes to some of them based on your setup.
+
 ### What are Graded Policies and how to configure them?
 Graded Policies have been explained [here](https://github.com/flipkart-incubator/ottoscalr/wiki#graded-policies). You can find the list of policies provided in the [helm chart](https://github.com/flipkart-incubator/ottoscalr/blob/main/charts/ottoscalr/templates/policies.yaml) that will be deployed on the cluster. A policy spec contains these fields:
 ```
