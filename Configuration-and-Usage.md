@@ -16,6 +16,33 @@ Once ottoscalr is deployed, it will create policyrecommendations for all the Dep
 ``` console
 $ kubectl get policyrecommendations.ottoscaler.io <deployment/rollout-name> -n <namespace-name> -oyaml
 ```
+This is how a sample created policyrecommendation yaml looks like:
+```
+apiVersion: ottoscaler.io/v1alpha1
+kind: PolicyRecommendation
+metadata:
+  name: <policyrecommendation-name>
+  namespace: <policyrecommendation-namespace>
+spec:
+  currentHPAConfig:        # Current applied hpa configuration
+    max:                   # Max of applied hpa configuration
+    min:                   # Min of applied hpa configuration
+    targetMetricValue:     # Cpu utilization threshold of applied hpa configuration
+  generatedAt:             # Time when this recommendation was last successfully reconciled
+  policy:                  # current nearest policy from the list of graded policies
+  queuedForExecution:      # Flag to determine if it is currently being reconciled 
+  queuedForExecutionAt:    # Time at which this policyrecommendation was last queued for reconciliation
+  targetHPAConfig:         # HPA configuration recommended by the Recommender. currentHPAConfig will reach here by iterating through list of graded policies.
+    max: 68                # Max Replicas recommended by the Recommender
+    min: 12                # Min Replicas recommended by the Recommender   
+    targetMetricValue: 39  # Cpu utilization threshold recommended by the Recommender
+  workload:                # Deployment details for which this policyrecommendation is created.
+    apiVersion: 
+    kind: <Deployment/Rollout>
+    name: <name>
+status:
+  conditions:
+```
 This will only create these policyrecommendations in your cluster and will not create any HPAs untill the deployments are onboarded to ottoscalr.<br>
 
 
@@ -32,6 +59,10 @@ To deboard an already onboarded deployment, just remove the `ottoscalr.io/enable
 
 ### What happens to workloads which already have a HPA/ScaledObject created for them?
 Ottoscalr would only manage workloads without a prior configured autoscaling policy (HPA/ScaledObject). If there are workloads which are already configured with a HPA/ScaledObject (autoscaling policy) then those workloads would be exempted(even after adding the onboarding annotations) until the HPA/ScaledObject is deleted. 
+
+### What are all the .status.conditions on the policyrecommendation CRD?
+
+
 
 
 
