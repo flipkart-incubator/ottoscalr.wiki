@@ -1,5 +1,3 @@
-## Practices to get the most out of ottoscalr for your organization
-
 ### What are some major configurations to look at before deploying ottoscalr?
 
 * **Image**: [Build](https://github.com/flipkart-incubator/ottoscalr/blob/main/INSTALLATION.md#building-the-image) the image and add the repository and tag in the [values.yaml](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L7C1-L7C1) for this image to be deployed.
