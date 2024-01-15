@@ -33,7 +33,10 @@ The difference between the workload resource limits and the actual resource usag
 
 ## Autoscaling savings
 
-The savings obtained by autoscaling a workload based on a resource utilization metric. The savings at any point is >Compute resources consumed by a workload without autoscaling enabled - Compute resources consumed by a workload while being autoscaled.
+The savings obtained by autoscaling a workload based on a resource utilization metric. The savings at any point is ```Compute resources consumed by a workload without autoscaling enabled - Compute resources consumed by a workload while being autoscaled```.
+
+The objective of Ottoscalr is to increase the autoscaling savings for a workload while minimizing the slack. 
+
 ## Policy Recommendations
 
 Ottoscalr offers a bunch of capabilities. In its simplest form (without the HPA enforcement enabled) it recommends a HPA configuration (max, min, utilization threshold etc) based on the CPU utilization history (this time period is configurable) of the workloads. These recommendations are captured as a PolicyRecommendation custom resource. PolicyRecommendations are created with the same name as that of the workloads they correspond to and are namespace scoped. Following command helps to list the policy recommendations in a namespace
