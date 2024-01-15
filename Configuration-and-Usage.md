@@ -74,11 +74,11 @@ A policyrecommendation has these `.status.conditions` on it:
 | Type | Reason | Description |
 |-----------|------|----------|
 | Initialized | PolicyRecommendationCreated | This condition is added as soon as a policyrecommendation is created |
-| TargetRecoAchieved | PolicyRecommendationAtTargetReco,<br> PolicyRecommendationNotAtTargetReco | Condition to check if the current applied hpa policy is same as the target recommendation by the recommender |
-| RecoTaskProgress | RecoTaskInProgress,<br> RecoTaskRecommendationGenerated,<br> RecoTaskErrored | Condition to determine if recommendation is currently being generated, if the recommendation has been generated or if there is some error in generating recommendation. The error message will tell the exact error log for failure |
-| RecoTaskQueued | RecoTaskQueued,<br> RecoTaskExecutionDone | Condition to tell if a policyrecommendation is currently queued for execution or if the execution is completed.
-| HPAEnforced | HPAEnforcementDisabled,<br> HPAIsCreated, <br> UserCreatedHPAAlreadyExists | Condition to determine if `ottoscalr.io/enable-hpa-enforcement` annotation is set to true or not. If set, whether a user created HPA already exists or not |
-| HasBreached | BreachDetected,<br> NoBreachDetected | Condition to check if there is some breach detected on the workload in the latest breach monitor run | 
+| TargetRecoAchieved | PolicyRecommendationAtTargetReco,<br> PolicyRecommendationNotAtTargetReco | `PolicyRecommendationAtTargetReco` is when current applied hpa policy is same as the target recommendation by the recommender whereas `PolicyRecommendationNotAtTargetReco` is when current applied hpa policy is at some intermediate graded policy and will need some more iterations to reach the target hpa configurations |
+| RecoTaskProgress | RecoTaskInProgress,<br> RecoTaskRecommendationGenerated,<br> RecoTaskErrored | `RecoTaskInProgress` implies that the recommendation is currently being generated, `RecoTaskRecommendationGenerated` implies the recommendation has been generated successfully and `RecoTaskErrored` implies that there is some error in generating recommendation. The error message will tell the exact error log for failure |
+| RecoTaskQueued | RecoTaskQueued,<br> RecoTaskExecutionDone | `RecoTaskQueued` implies if the recommendation is currently queued for generating recommendation and `RecoTaskExecutionDone` implies that the execution has been completed and it is out of the queue now.
+| HPAEnforced | HPAEnforcementDisabled,<br> HPAIsCreated, <br> UserCreatedHPAAlreadyExists | `HPAEnforcementDisbaled` is when `ottoscalr.io/enable-hpa-enforcement` annotation is not set on the deployment, `HPAIsCreated` implies this workload has been onboarded to ottoscalr and HPA has been created, `UserCreatedHPAAlreadyExists` implies that although this workload has been onboarded to ottoscalr, HPA cannot be created as there is some other HPA already present for this deployment. You need to first delete this already existing HPA. |
+| HasBreached | BreachDetected,<br> NoBreachDetected | `BreachDetected` implies that a breach has been detected in the last breach monitor run| 
 
 
 
