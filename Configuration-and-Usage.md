@@ -57,9 +57,10 @@ status:
 ### How to onboard a deployment to ottoscalr?
 To onboard any deployment, you need to add following annotations on it:
 ```
-ottoscalr.io/max-pods: "<maximum replicas for the HPA>" 
-ottoscalr.io/enable-hpa-enforcement: "true"
+ottoscalr.io/max-pods: "<int>" --> Set this to the maximum replicas you want for your workload. 
+ottoscalr.io/enable-hpa-enforcement: "true" --> This is required for whitelisting the workload for onboarding.
 ```
+
 Once these annotations are added, the hpa/scaledobject will be created for this deployment. The applied hpa configurations will be the same as mentioned in the policyrecommendation.
 
 ### How to deboard a deployment from ottoscalr?
