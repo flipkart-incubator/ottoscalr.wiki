@@ -8,7 +8,12 @@ Kubernetes offers the capability to autoscale workloads horizontally via the [Ho
 
 Ottoscalr offers a bunch of features to ensure that the workloads are configured with the right HPA configuration that'll ensure optimal compute savings and readiness to handle surge of compute demand based on the historical usage trends.
 
-
+- **Autoscalers**: OttoScalr doesn't autoscale the workloads by itself, but works by creating/managing the HPAs and [KEDA ScaledObjects](https://keda.sh/docs/1.5/concepts/scaling-deployments/) which influences how and when workloads are scaled.
+- **Controllers**: Ottoscalr is made up of a bunch of controllers that perform a variety of tasks in ensuring that the workloads are configured with the right HPA policy at all times.
+- **Workloads**: Support for stateless workloads of kinds -- Deployments and [Argo Rollouts](https://argoproj.github.io/argo-rollouts/) (optional, can be toggled during the deployment)  
+- **Pluggable Recommenders**: Ottoscalr provides an extensible framework for pluggable recommenders which will generate recommendations of autoscaler configurations which are then enforced on the workload.
+- **Graded Policies**: Since there's no one size fits autoscaling policy for a workload. Ottoscalr works with a set of graded policies and takes workload through these policies till the ideal policy recommended by the recommender is applied.
+- **Integration with promql compliant metric sources**: Works with any promql compliant metrics source for gathering historical workload resource utilization metrics.
 
 # Concepts
 
@@ -22,6 +27,13 @@ The above diagram depicts the typical execution for an autoscaling cycle. As we 
 
 ACL is an important factor that is considered when generating policy recommendations for workloads.
 
+## Workload slack
+
+The difference between the workload resource limits and the actual resource usage. 
+
+## Autoscaling savings
+
+The savings obtained by autoscaling a workload based on a resource utilization metric. The savings at any point is >Compute resources consumed by a workload without autoscaling enabled - Compute resources consumed by a workload while being autoscaled.
 ## Policy Recommendations
 
 Ottoscalr offers a bunch of capabilities. In its simplest form (without the HPA enforcement enabled) it recommends a HPA configuration (max, min, utilization threshold etc) based on the CPU utilization history (this time period is configurable) of the workloads. These recommendations are captured as a PolicyRecommendation custom resource. PolicyRecommendations are created with the same name as that of the workloads they correspond to and are namespace scoped. Following command helps to list the policy recommendations in a namespace
