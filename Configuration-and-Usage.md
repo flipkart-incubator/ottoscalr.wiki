@@ -2,13 +2,13 @@
 
 ### What are some major configurations to look at before deploying ottoscalr?
 
-* **Image**: [Build](https://github.com/flipkart-incubator/ottoscalr/blob/main/INSTALLATION.md#building-the-image) the image and add the repository and tag in the [values.yaml](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L7C1-L7C1) for this image to be deployed. 
+* **Image**: [Build](https://github.com/flipkart-incubator/ottoscalr/blob/main/INSTALLATION.md#building-the-image) the image and add the repository and tag in the [values.yaml](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L7C1-L7C1) for this image to be deployed.
+* **Prometheus Url from where cpu utilization data can be scrapped**:- You can fetch metrics from one prometheus instance or multiple prometheus instances. Multiple p8s instances should be comma separated and the data from all these sources will be aggregated. Please add your prometheus url(s) [here](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L87). 
 
 * **Enable Support for Argo Rollouts**:- If you have argo rollouts as well in your cluster, you need to change this [flag](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L127C24-L127C24) to true.
 * **Enable Support for KEDA ScaledObjects**:- If you already have KEDA deployed on your cluster and want to use Scaledobjects for maintaining HPAs, you need to change this [flag](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L123) to true.  
-* **Provide Prometheus Url from where utilization data can be scrapped**:- You can fetch metrics from one prometheus instance or multiple prometheus instances. Multiple p8s instances should be comma separated and the data from all these sources will be aggregated. Please add your prometheus url(s) [here](https://github.com/flipkart-incubator/ottoscalr/blob/7beece41df72ea96a1b0a0e29b73f302003d50e4/charts/ottoscalr/values.yaml#L87).
 
-Please look at all the other [configurations](https://github.com/flipkart-incubator/ottoscalr/blob/main/INSTALLATION.md#configuration) as well. The default ones are tested and will be good enough to use. You can make changes to some of them based on your setup.
+Take a look at all the other [configurations](https://github.com/flipkart-incubator/ottoscalr/blob/main/INSTALLATION.md#configuration) as well. The default ones are tested and can be used. You can make changes to some of them based on your setup.
 
 ### What are Graded Policies and how to configure them?
 Graded Policies have been explained [here](https://github.com/flipkart-incubator/ottoscalr/wiki#graded-policies). You can find the list of policies provided in the [helm chart](https://github.com/flipkart-incubator/ottoscalr/blob/main/charts/ottoscalr/templates/policies.yaml) that will be deployed on the cluster. A policy spec contains these fields:
@@ -19,7 +19,7 @@ targetUtilization- target value of the cpu utilzation metric for this policy.
 ```
 The autoscaling policy applied on the HPA iterates through these policies in the increasing order of their riskIndex to reach the target recommendation. 
 
-It is recommended to use the provided policies only. In case you require any modifications, you can manually add/delete policy accordingly. Please verify the riskIndex and other spec fields after making the changes.
+It is recommended to use the provided policies only. In case you require any modifications, you can manually add/delete a policy accordingly. Please verify the riskIndex and other spec fields after making the changes.
 
 ### What happens after ottoscalr is deployed on the cluster?
 Once ottoscalr is deployed, it will create policyrecommendations for all the Deployments and ArgoRollouts(if enabled) and generate a target recommendation for the HPA. You can view the created policyrecommendation and the generated recommendation for any deployment by running this kubectl command on your cluster:
@@ -43,9 +43,9 @@ spec:
   queuedForExecution:      # Flag to determine if it is currently being reconciled 
   queuedForExecutionAt:    # Time at which this policyrecommendation was last queued for reconciliation
   targetHPAConfig:         # HPA configuration recommended by the Recommender. currentHPAConfig will reach here by iterating through list of graded policies.
-    max: 68                # Max Replicas recommended by the Recommender
-    min: 12                # Min Replicas recommended by the Recommender   
-    targetMetricValue: 39  # Cpu utilization threshold recommended by the Recommender
+    max:                   # Max Replicas recommended by the Recommender
+    min:                   # Min Replicas recommended by the Recommender   
+    targetMetricValue:     # Cpu utilization threshold recommended by the Recommender
   workload:                # Deployment details for which this policyrecommendation is created.
     apiVersion: 
     kind: <Deployment/Rollout>
@@ -53,7 +53,7 @@ spec:
 status:
   conditions:
 ```
-This will only create these policyrecommendations in your cluster and will not create any HPAs untill the deployments are onboarded to ottoscalr.<br>
+**This will only create these policyrecommendations in your cluster and will not create any HPAs untill the deployments are onboarded to ottoscalr**.<br>
 
 
 ### How to onboard a deployment to ottoscalr?
@@ -71,6 +71,18 @@ To deboard an already onboarded deployment, just remove the `ottoscalr.io/enable
 Ottoscalr would only manage workloads without a prior configured autoscaling policy (HPA/ScaledObject). If there are workloads which are already configured with a HPA/ScaledObject (autoscaling policy) then those workloads would be exempted(even after adding the onboarding annotations) until the HPA/ScaledObject is deleted. 
 
 ### What are all the .status.conditions on the policyrecommendation CRD?
+A policyrecommendation has these `.status.conditions` on it:
+| Type | Reason | Description |
+|-----------|------|----------|
+| Initialized | PolicyRecommendationCreated | This condition is added as soon as a policyrecommendation is created |
+| TargetRecoAchieved | PolicyRecommendationAtTargetReco,<br> PolicyRecommendationNotAtTargetReco | Condition to check if the current applied hpa policy is same as the target recommendation by the recommender |
+| RecoTaskProgress | RecoTaskInProgress,<br> RecoTaskRecommendationGenerated,<br> RecoTaskErrored | Condition to determine if recommendation is currently being generated, if the recommendation has been generated or if there is some error in generating recommendation. The error message will tell the exact error log for failure |
+| RecoTaskQueued | RecoTaskQueued,<br> RecoTaskExecutionDone | Condition to tell if a policyrecommendation is currently queued for execution or if the execution is completed.
+| HPAEnforced | HPAEnforcementDisabled,<br> HPAIsCreated, <br> UserCreatedHPAAlreadyExists | Condition to determine if `ottoscalr.io/enable-hpa-enforcement` annotation is set to true or not. If set, whether a user created HPA already exists or not |
+| HasBreached | BreachDetected,<br> NoBreachDetected | Condition to check if there is some breach detected on the workload in the latest breach monitor run | 
+
+
+
 
 
 
