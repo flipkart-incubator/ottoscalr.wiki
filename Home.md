@@ -64,7 +64,7 @@ As mentioned in the "Policy Recommendation" section, a policy recommendation is 
 
 ### Graded Policies
 
-Graded policies are a set of policies, one of which is applied to derive the HPA configuration for a workload. These are created by the  cluster administrator based on the range of HPA configurations that can be created for workloads hosted on their cluster. This means that the HPA configuration of a workload will be oscillating between these policies and the target policy recommendation. Ottoscalr's policy state machine will ensure that depending on various factors contributing to the performance of a HPA configuration over a workload, a policy is chosen to be applied. 
+Graded policies are a set of policies, which are configured by the cluster administrator to take the workloads through a set of incremental HPA configurations (ranked by the risk index) before landing on the target HPA configuration. This means that the HPA configuration of a workload will be oscillating between these policies and the target policy recommendation. Ottoscalr's policy state machine will ensure that depending on various factors contributing to the performance of a HPA configuration over a workload, a policy is chosen to be applied. 
 
 TODO: Add diagram
 
@@ -78,12 +78,5 @@ Breach detection mechanism in Ottoscalr ensures that breaches to the application
 
 ### HPA Enforcer
 
-HPA enforcer ensures that the PolicyRecommendations generated for a workload and translated into HPA resources and applies them. There are also controls in place to whitelist/blacklist workloads to be onboarded to HPA enforcer. This enables fine grained onboarding plan without onboarding all the workloads in a single go.
+HPA enforcer ensures that the PolicyRecommendations generated for a workload are translated into HPA resources and applied. There are also controls in place to whitelist/blacklist workloads to be onboarded to HPA enforcer. This enables fine grained onboarding plan without onboarding all the workloads in a single go. The details for these configurable parameters are found in the installation and configuration guide.
 
-# Best Practices
-
-TBA
-
-# FAQs
-
-TBA
