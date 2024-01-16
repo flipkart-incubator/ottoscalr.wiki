@@ -4,9 +4,10 @@ Ottoscalr provides a pluggable recommender framework which makes it extensible t
 
 # Framework
 
-This recommender framework defines a recommendation workflow that's executed by the ottoscalr controllers and interfaces to plug in bespoke recommenders. At the core, recommenders should retrospectively look at the utilization metrics for a workload over a configurable time period and recommend a HPA configuration. 
+This recommender framework defines a recommendation workflow that's executed by the ottoscalr controllers and interfaces to plug in bespoke recommenders. At the core, recommenders should retrospectively (or even adopt techniques to predict future trends) look at the utilization metrics for a workload over a configurable time period and recommend a HPA configuration. 
+![recowf](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/7971e27e-f952-43a9-9345-c06541ce08f8)
 
-TODO: Add reco workflow diagram
+
 
 ## Metric sources
 
@@ -18,7 +19,33 @@ The framework also provides the capabilities to interpolate data where there's d
 
 ## Recommenders
 
+A recommender should recommend a target HPA configuration for a workload. The interface for a recommender is as follows:
+
+```
+type Recommender interface {
+	Recommend(ctx context.Context, wm WorkloadMeta) (*v1alpha1.HPAConfiguration, error)
+}
+```
+
+We'll go over the details of how a good recommender is implemented in the "Guidelines for recommenders" section.
 
 ## Policy Iterators
+
+Policy Iterator selects a policy from the sorted list of graded policies. Policy iterator looks into the current policy that's applied for a workload and selects the next applicable policy. It's named after the Iterator design pattern. The interface for a policy iterator is as follows:
+
+```
+type PolicyIterator interface {
+	NextPolicy(ctx context.Context, wm WorkloadMeta) (*Policy, error)
+	GetName() string
+}
+```
+
+## Recommendation Workflow
+
+The recommendation workflow chains a recommender and a set of policy iterators to derive the HPA configuration for a workload.
+
+TODO: Add diagram
+
 ## Guidelines for recommenders
 
+TBA
