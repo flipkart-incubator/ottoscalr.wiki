@@ -9,7 +9,7 @@ Kubernetes offers the capability to autoscale workloads horizontally via the [Ho
 Ottoscalr offers a bunch of features to ensure that the workloads are configured with the right HPA configuration that'll ensure optimal compute savings and readiness to handle surge of compute demand based on the historical usage trends.
 
 - **Autoscalers**: OttoScalr doesn't autoscale the workloads by itself, but works by creating/managing the HPAs and [KEDA ScaledObjects](https://keda.sh/docs/1.5/concepts/scaling-deployments/) which influences how and when workloads are scaled.
-- **Controllers**: Ottoscalr is made up of a bunch of controllers that perform a variety of tasks in ensuring that the workloads are configured with the right HPA policy at all times. It's primarily made up of two controllers -- for generation of recommendations and for HPA enforcement.
+- **Controllers**: Ottoscalr is made up of a bunch of controllers that perform a variety of tasks in ensuring that the workloads are configured with the right HPA policy at all times. It's primarily made up of two controller groups -- for generation of recommendations and for HPA enforcement.
 - **Workloads**: Support for stateless workloads of kinds -- Deployments and [Argo Rollouts](https://argoproj.github.io/argo-rollouts/) (optional, can be toggled during the deployment)  
 - **Pluggable Recommenders**: Ottoscalr provides an extensible framework for pluggable recommenders which will generate recommendations of autoscaler configurations which are then enforced on the workload.
 - **Graded Policies**: Since there's no one size fits autoscaling policy for a workload. Ottoscalr works with a set of graded policies and takes workload through these policies till the ideal policy recommended by the recommender is applied.
@@ -56,7 +56,7 @@ Ottoscalr is also a framework for recommenders that can be plugged in and custom
 
 ## HPA configuration
 
-HPA configuration is the spec of the HPA/ScaledObject resource which is primarily defined by the following parameters -- min, max replica count and the resource utilization threshold. Ottoscalr derives and recommends these 3 parameters (and thus HPA policy config) after analyzing historical resource consumption data.
+HPA configuration is the spec of the [HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)/[ScaledObject](https://keda.sh/docs/2.12/concepts/scaling-deployments/#scaledobject-spec) resource which influence how and when a workload is scaled. HPA configuration has multiple fields some of the key being defined by the following parameters -- min, max replica count and the resource utilization threshold. Ottoscalr derives and recommends the HPA config after analyzing historical resource consumption data. 
 
 ## HPA Enforcement
 
@@ -66,7 +66,7 @@ As mentioned in the "Policy Recommendation" section, a policy recommendation is 
 
 Graded policies are a set of policies, which are configured by the cluster administrator to take the workloads through a set of incremental HPA configurations (ranked by the risk index) before landing on the target HPA configuration. This means that the HPA configuration of a workload will be oscillating between these policies and the target policy recommendation. Ottoscalr's policy state machine will ensure that depending on various factors contributing to the performance of a HPA configuration over a workload, a policy is chosen to be applied. Each policy has a risk index associated which is a numerical value assigned to compare the policies and order them based on risk. The following state machine diagram illustrates how a workload goes through different policies , where Pi < Pi+1 in terms of risk index.
 
-> > ![policystatemachine](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/42ee01cc-b742-44b5-8373-b08ddab50a44)
+  ![policystatemachine](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/42ee01cc-b742-44b5-8373-b08ddab50a44)
 
 
 ### Aging
