@@ -19,6 +19,12 @@ The autoscaling policy applied on the HPA iterates through these policies in the
 
 It is recommended to use the provided policies only. In case you require any modifications, you can manually add/delete a policy accordingly. Please verify the riskIndex and other spec fields after making the changes.
 
+### What is whitelist and blacklist configuration for HPA?
+* **Whitelist Mode**: In whitelist mode, the hpa will be created from the policyrecommendations only for the workloads where `ottoscalr.io/enable-hpa-enforcement: "true"` annotation is present. 
+* **Blacklist Mode**: In blacklist mode, the hpa will be created for every deployment/rollout except for the ones where `ottoscalr.io/disable-hpa-enforcement: "true"` annotation is present.
+
+**By default, [whitelist mode](https://github.com/flipkart-incubator/ottoscalr/blob/9f3bf65be81ee05f98778e9b99f371297bedbf95/charts/ottoscalr/values.yaml#L122) is enabled. We strongly recommend using the whitelist mode for HPA so that you can manage the workloads being onboarded efficiently.**
+
 ### What happens after ottoscalr is deployed on the cluster?
 Once ottoscalr is deployed, it will create policyrecommendations for all the Deployments and ArgoRollouts(if enabled) and generate a target recommendation for the HPA. You can view the created policyrecommendation and the generated recommendation for any deployment by running this kubectl command on your cluster:
 ``` console
@@ -64,7 +70,7 @@ ottoscalr.io/enable-hpa-enforcement: "true" --> This is required for whitelistin
 Once these annotations are added, the hpa/scaledobject will be created for this deployment. The applied hpa configurations will be the same as mentioned in the policyrecommendation.
 
 ### How to deboard a deployment from ottoscalr?
-To deboard an already onboarded deployment, just remove the `ottoscalr.io/enable-hpa-enforcement` annotation from the deployment. Once this annotation is removed, it will delete the corresponding hpa and scale the deployment to the max replica that was set in the hpa.
+To deboard an already onboarded deployment, just remove the `ottoscalr.io/enable-hpa-enforcement: "true"` annotation from the deployment. Once this annotation is removed, it will delete the corresponding hpa and scale the deployment to the max replica that was set in the hpa.
 
 ### What happens to workloads which already have a HPA/ScaledObject created for them?
 Ottoscalr would only manage workloads without a prior configured autoscaling policy (HPA/ScaledObject). If there are workloads which are already configured with a HPA/ScaledObject (autoscaling policy) then those workloads would be exempted(even after adding the onboarding annotations) until the HPA/ScaledObject is deleted. 
