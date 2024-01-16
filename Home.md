@@ -64,7 +64,7 @@ As mentioned in the "Policy Recommendation" section, a policy recommendation is 
 
 ### Graded Policies
 
-Graded policies are a set of policies, which are configured by the cluster administrator to take the workloads through a set of incremental HPA configurations (ranked by the risk index) before landing on the target HPA configuration. This means that the HPA configuration of a workload will be oscillating between these policies and the target policy recommendation. Ottoscalr's policy state machine will ensure that depending on various factors contributing to the performance of a HPA configuration over a workload, a policy is chosen to be applied. 
+Graded policies are a set of policies, which are configured by the cluster administrator to take the workloads through a set of incremental HPA configurations (ranked by the risk index) before landing on the target HPA configuration. This means that the HPA configuration of a workload will be oscillating between these policies and the target policy recommendation. Ottoscalr's policy state machine will ensure that depending on various factors contributing to the performance of a HPA configuration over a workload, a policy is chosen to be applied. Each policy has a risk index associated which is a numerical value assigned to compare the policies and order them based on risk. The following state machine diagram illustrates how a workload goes through different policies , where Pi < Pi+1 in terms of risk index.
 
 ![policystatemachine](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/42ee01cc-b742-44b5-8373-b08ddab50a44)
 
