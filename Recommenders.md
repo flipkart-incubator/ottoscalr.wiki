@@ -44,7 +44,8 @@ type PolicyIterator interface {
 
 The recommendation workflow chains a recommender and a set of policy iterators to derive the HPA configuration for a workload.
 
-TODO: Add diagram
+![recos(4)](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/7c27a6e0-f1ee-4062-ba27-31457b3a18de)
+
 
 ## Guidelines for recommenders
 
