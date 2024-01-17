@@ -57,6 +57,4 @@ A well implemented recommender would recommend an ideal HPA which would yield be
 
 The default CPU utilization recommender currently bundled with ottoscalr derives the HPA such that the cpu utilization doesn't go beyond a redline threshold considering the ACL for a workload and utilization demand surges. The safety buffer ensured by the HPA by virtue of the utilization threshold should guarantee that any surges to the demand would be absorbed by the current set of pods before the next set of pods (triggered by the scale out event) become ready. The HPA recommended would yield the best savings and slack given the criteria defined. 
 
-The following diagram visualizes the HPA simulation, savings and slack for a sample workload.
 
-![hpareco](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/ea99f3e2-a908-4f6c-9560-2f772a0cecf4)
