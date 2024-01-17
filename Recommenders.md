@@ -24,6 +24,9 @@ The following metrics should be present in your Promql complaint metrics source 
 * **kube_pod_created** - Time when the pod was created.
 * **kube_pod_status_ready_time** - Time when the pod became [ready](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-conditions).
 
+### Promql Queries
+
+
 ### Interpolation
 
 The framework also provides the capabilities to interpolate data where there's data holes or any data that needs splicing. This is particularly useful when there are expected spiky patterns in the data which need not be accounted for in the recommendation generated.
