@@ -2,12 +2,13 @@
 The following metrics should be present in your Promql complaint metrics source for ottoscalr to function:
 * **node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate** -  This is a prometheus [recording rule](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/#recording-rules). The metric calculates the per-second rate of change of the total CPU usage **(container_cpu_usage_seconds_total)** for a specific set of containers identified by their node, namespace, pod, and container labels. The sum function aggregates this rate across all instances that match the specified dimensions.
 * **namespace_workload_pod:kube_pod_owner:relabel**: - This is a prometheus recording rule. This metric relabels `owner_name` label to `workload` in **kube_pod_owner** (Information about the Pod's owner) metric. 
-* **kube_replicaset_status_ready_replicas** - This metric provides information about the number of replicas (pods) that are currently in a [Ready](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-conditions) state for a given ReplicaSet.
-* **kube_replicaset_owner** - This metric provides information about the owner of the replicaset.
-* **kube_horizontalpodautoscaler_spec_max_replicas** - This metric provides information about the max replicas set on an HPA.
-* **kube_horizontalpodautoscaler_info** - Provides information about a particular HPA.
-* **kube_pod_created** - Time when the pod was created.
-* **kube_pod_status_ready_time** - Time when the pod became [ready](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-conditions).
+* **cluster:namespace:pod_cpu:active:kube_pod_container_resource_limits**: - This is a prometheus recording rule. The metric provides sum of resource limits for all the containers for a pod in a namespace which is active.
+* **kube_replicaset_status_ready_replicas** - Availabe with kube state metrics. This metric provides information about the number of replicas (pods) that are currently in a [Ready](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-conditions) state for a given ReplicaSet.
+* **kube_replicaset_owner** - Availabe with kube state metrics. This metric provides information about the owner of the replicaset.
+* **kube_horizontalpodautoscaler_spec_max_replicas** - Availabe with kube state metrics. This metric provides information about the max replicas set on an HPA.
+* **kube_horizontalpodautoscaler_info** - Availabe with kube state metrics. Provides information about a particular HPA.
+* **kube_pod_created** - Availabe with kube state metrics. Time when the pod was created.
+* **kube_pod_status_ready_time** - Availabe with kube state metrics. Time when the pod became [ready](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-conditions).
 
 ## Promql Queries
 * **CPU Utilization Data**: Fetches overall cpu usage for a particular deployment in a namespace.
