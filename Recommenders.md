@@ -11,7 +11,12 @@ This recommender framework defines a recommendation workflow that's executed by 
 
 ## Metric sources
 
-The framework integrates with standard promql compliant metric sources and provide the data in a simple consumable format to the recommenders. This ensures the recommender implementations needn't be concerned with the querying of metric sources.
+The framework integrates with standard promql compliant metric sources and provide the data in a simple consumable format to the recommenders. This ensures the recommender implementations needn't be concerned with the querying of metric sources. 
+
+### Metrics Required
+The following metrics should be present in your Promql complaint metrics source for ottoscalr to function:
+* **node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate** -  This is a prometheus [recording rule](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/#recording-rules). The metric calculates the per-second rate of change of the total CPU usage **(container_cpu_usage_seconds_total)** for a specific set of containers identified by their node, namespace, pod, and container labels. The sum function aggregates this rate across all instances that match the specified dimensions.
+* **namespace_workload_pod:kube_pod_owner:relabel**: - This is a prometheus recording rule. This metric relabels `owner_name` label to `workload` in **kube_pod_owner** (Information about the Pod's owner) metric. 
 
 ### Interpolation
 
