@@ -35,7 +35,9 @@ The difference between the workload resource limits and the actual resource usag
 
 The savings obtained by autoscaling a workload based on a resource utilization metric. The savings at any point is ```Compute resources consumed by a workload without autoscaling enabled - Compute resources consumed by a workload while being autoscaled```.
 
-The objective of Ottoscalr is to increase the autoscaling savings for a workload while minimizing the slack. 
+The objective of Ottoscalr is to increase the autoscaling savings for a workload while minimizing the slack. The following diagram visualizes the HPA simulation, savings and slack for a sample workload.
+
+![hpareco](https://github.com/flipkart-incubator/ottoscalr/assets/1975856/ea99f3e2-a908-4f6c-9560-2f772a0cecf4)
 
 ## Policy Recommendations
 
