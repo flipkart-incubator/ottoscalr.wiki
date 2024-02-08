@@ -51,11 +51,13 @@ The recommendation workflow chains a recommender and a set of policy iterators t
 
 ## Guidelines for recommenders
 
-A well implemented recommender would recommend an ideal HPA which would yield best possible savings by optimizing the workload slack and negative workload slack all the while keeping the number of breaches to SLOs to 0 for the entire period of historical data.
+A well implemented recommender would recommend an ideal HPA which would yield best possible savings by optimizing the workload slack all the while keeping the number of breaches to SLOs to 0 for the entire period of historical data. 
 
 ### Default Recommender
 
-The default CPU utilization recommender currently bundled with ottoscalr derives the HPA such that the cpu utilization doesn't go beyond a redline threshold considering the ACL for a workload and utilization demand surges. The safety buffer ensured by the HPA by virtue of the utilization threshold should guarantee that any surges to the demand would be absorbed by the current set of pods before the next set of pods (triggered by the scale out event) become ready. The HPA recommended would yield the best savings and slack given the criteria defined. 
+The default CPU utilization recommender currently bundled with ottoscalr derives the HPA such that the cpu utilization doesn't go beyond a redline threshold considering the ACL for a workload and utilization demand surges. The safety buffer ensured by the HPA by virtue of the utilization threshold should guarantee that any surges to the demand would be absorbed by the current set of pods before the next set of pods (triggered by the scale out event) become ready. This autoscaling safety buffer required (illustrated in the following diagram) will ensure that workloads will not face disruptions due to autoscaling. The HPA recommended would yield the best savings and slack given the criteria defined.
+
+<img width="808" alt="image" src="https://github.com/flipkart-incubator/ottoscalr/assets/1975856/6ae1bbe3-4634-41f9-9ae6-b7bb6a6f4781"> 
 
 ### Recommender Contribution
 
