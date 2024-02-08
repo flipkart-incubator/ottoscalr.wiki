@@ -55,7 +55,13 @@ A well implemented recommender would recommend an ideal HPA which would yield be
 
 ### Default Recommender
 
-The default CPU utilization recommender currently bundled with ottoscalr derives the HPA such that the cpu utilization doesn't go beyond a redline threshold considering the ACL for a workload and utilization demand surges. The safety buffer ensured by the HPA by virtue of the utilization threshold should guarantee that any surges to the demand would be absorbed by the current set of pods before the next set of pods (triggered by the scale out event) become ready. This autoscaling safety buffer required (illustrated in the following diagram) will ensure that workloads will not face disruptions due to autoscaling. The HPA recommended would yield the best savings and slack given the criteria defined.
+The default CPU utilization recommender currently bundled with ottoscalr derives the HPA such that the cpu utilization doesn't go beyond a redline threshold considering the ACL for a workload and utilization demand surges. The safety buffer ensured by the HPA by virtue of the utilization threshold should guarantee that any surges to the demand would be absorbed by the current set of pods before the next set of pods (triggered by the scale out event) become ready. This autoscaling safety buffer (ASB) required (illustrated in the following diagram) will ensure that workloads will not face disruptions due to autoscaling. The HPA recommended would yield the best savings and slack given the criteria defined.
+
+During the ACL window , the traffic on the workload can continue to increase and needs to be served by the current pods. This extra traffic needs to be absorbed by what we define as an Autoscaling Safety Buffer (ASB). 
+
+    Autoscaling Safety Buffer(ASB) = ( redlineMetricValue - desiredMetricValue ) * currentReplicas * perPodCapacity
+
+For eg. We take a workload with a pod size of 8 cores and set the desiredMetricValue for cpu utilization based trigger as 60%.We assume that the workload pods redline at 85% avg cpu utilization. At the point when currentReplicas are 100, ASB would be (.85 - .60) * 100 * 8 = 200 cores. 
 
 <img width="808" alt="image" src="https://github.com/flipkart-incubator/ottoscalr/assets/1975856/6ae1bbe3-4634-41f9-9ae6-b7bb6a6f4781"> 
 
